@@ -1,0 +1,2 @@
+# SecureBank-Terminal-RFID-and-PIN-Based-ATM-Transaction-Simulator-with-PC-Database-Integration.
+SecureBank Terminal is an embedded ATM simulator using the LPC2148 ARM7 microcontroller, RFID authentication, keypad PIN verification, and 16×2 LCD interfacing. It communicates with a Linux-based PC application through UART for database integration and supports balance inquiry, deposits, withdrawals, PIN changes, and mini statements.
