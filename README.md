@@ -10,21 +10,24 @@ SecureBank Terminal is an embedded ATM simulator using the LPC2148 ARM7 microcon
 **PC Software:** C program compiled with GCC on Linux
 ## Contents
 
-- Features
-- System Architecture
-- Hardware and Peripherals
-- Pin Connections
-- How It Works
-- Menu and Keypad Operation
-- Serial Communication Protocol
-- Project Structure
-- Setup and Running
-- User Database Format
-- Transaction Log
-- Troubleshooting
-- Limitations and Security Note
+## Table of Contents
 
-## 1. Features
+1. [Features](#features)
+2. [System Architecture](#system-architecture)
+3. [Hardware and Peripherals](#hardware-and-peripherals)
+4. [Pin Connections](#pin-connections)
+5. [How It Works](#how-it-works)
+6. [Menu and Keypad Operation](#menu-and-keypad-operation)
+7. [Serial Communication Protocol](#serial-communication-protocol)
+8. [Project Structure](#project-structure)
+9. [Setup and Running](#setup-and-running)
+10. [User Database Format](#user-database-format)
+11. [Transaction Log](#transaction-log)
+12. [Troubleshooting](#troubleshooting)
+13. [Limitations and Security Note](#limitations-and-security-note)
+
+
+##  Features
 - RFID card detection and user authentication.
 - PIN verification for secure ATM access.
 - Masked PIN input on 16×2 LCD display.
@@ -35,7 +38,7 @@ SecureBank Terminal is an embedded ATM simulator using the LPC2148 ARM7 microcon
 - UART communication between LPC2148 and PC.
 - Transaction records stored in PC database files.
 
-## System Architecture
+##  System Architecture
 ## Hardware Block Diagram
 <img width="492" height="382" alt="block-diagram" src="https://github.com/user-attachments/assets/6ec0e9ba-b4ca-436d-be29-fab1dd89d1e1" />
 
@@ -98,7 +101,7 @@ The diagram shows the LPC2148 interfacing with the 4×4 matrix keypad, RFID read
 
 The LPC2148 firmware reads the card, collects keypad input, and displays messages. It sends protocol requests over UART0 to the Linux program. The Linux program checks the card/PIN and account status, processes transactions, updates users.txt, and appends transaction records to transactions.txt. It sends a response back to the microcontroller for display.
 
-## 🔧 Hardware Components and Their Purpose
+## Hardware and Peripherals
 
 | Component | Purpose |
 |---|---|
@@ -227,7 +230,7 @@ The firmware expects a framed card value and validates an **8-digit identifier**
 - Before testing, verify the LPC2148 board's pin multiplexing, voltage levels, and peripheral clock configuration.
 - The source code is the reference for the current pin definitions. This README cannot verify undocumented physical wiring.
 
-## 6. How It Works
+##  How It Works
 
 The RFID and PIN-Based ATM system uses an LPC2148 microcontroller and a Linux-based PC application to perform secure account operations. The MCU handles RFID card detection, keypad input, and LCD display, while the PC application manages authentication, account validation, and database operations.
 
@@ -300,7 +303,7 @@ When the session ends, the firmware returns to the initial card-scan screen acco
 - **Linux PC → LPC2148:** Sends authentication and transaction responses.
 - **LPC2148 → LCD:** Displays prompts, account information, and transaction results.
 
-## 7. Menu and Keypad Operation
+##  Menu and Keypad Operation
 
 The firmware menu is divided into two pages. The user can navigate between menu options and perform ATM operations using the 4x4 keypad.
 
@@ -320,7 +323,7 @@ The firmware menu is divided into two pages. The user can navigate between menu 
 
 The exact behavior of E and * is screen-dependent. If your physical keypad labels differ from the lookup table in KPM.c, update the lookup table or wiring accordingly.
 
-## Serial Communication Protocol
+##  Serial Communication Protocol
 The firmware and PC program exchange text messages over UART0. Messages use $ as the end marker.
 
 ### Message Formats
@@ -403,25 +406,25 @@ The archive may also include generated build files (.hex, .axf, .o, .map, .dep, 
 
 ### A. Build and run the Linux PC application
 
-Use a Linux machine (or a Linux environment with access to the serial device).
+1. Use a Linux machine (or a Linux environment with access to the serial device).
 
-Connect the LPC2148 UART0 through a compatible USB-to-TTL adapter or MAX232 plus a compatible serial interface.
+2. Connect the LPC2148 UART0 through a compatible USB-to-TTL adapter or MAX232 plus a compatible serial interface.
 
-Find the serial device, for example:
+3. Find the serial device, for example:
 
 ```bash
 ls /dev/ttyUSB*
 ls /dev/ttyACM*
 ```
 
-Open a terminal in the linux directory:
+4. Open a terminal in the linux directory:
 
 ```bash
 cd ARM_majorproject/linux
 gcc pc_main.c uart.c -o pc_main
 ```
 
-Run the program with the actual serial-device path:
+5. Run the program with the actual serial-device path:
 
 ```bash
 ./pc_main /dev/ttyUSB0
@@ -429,27 +432,27 @@ Run the program with the actual serial-device path:
 
 Replace /dev/ttyUSB0 with the correct device on your computer. If permission is denied, check your Linux serial-port permissions and group membership.
 
-Keep users.txt in the program's working directory because the program opens it by filename. The same applies to transactions.txt.
+6. Keep users.txt in the program's working directory because the program opens it by filename. The same applies to transactions.txt.
 
 ### B. Build and flash the LPC2148 firmware
 
-Open `mcu/project.uvproj` in Keil µVision with a compatible ARM7/LPC2148 toolchain and device support installed.
+1. Open `mcu/project.uvproj` in Keil µVision with a compatible ARM7/LPC2148 toolchain and device support installed.
 
-Review the project target and startup settings.
+2. Review the project target and startup settings.
 
-Confirm the selected application source. The archive contains multiple firmware variants (main.c, demo.c, and demo_fixed.c); do not compile multiple files that each define the same application entry point. Select the intended version and ensure its required driver files are included.
+3. Confirm the selected application source. The archive contains multiple firmware variants (main.c, demo.c, and demo_fixed.c); do not compile multiple files that each define the same application entry point. Select the intended version and ensure its required driver files are included.
 
-Build the project and resolve compiler/linker errors.
+4. Build the project and resolve compiler/linker errors.
 
-Program the resulting firmware onto the LPC2148 board using a compatible programmer/ISP workflow.
+5. Program the resulting firmware onto the LPC2148 board using a compatible programmer/ISP workflow.
 
-Verify the RFID reader, keypad, LCD, UART wiring, baud rate, and clock configuration.
+6. Verify the RFID reader, keypad, LCD, UART wiring, baud rate, and clock configuration.
 
-Start the Linux PC program, then power/reset the MCU and test with a demo card.
+7. Start the Linux PC program, then power/reset the MCU and test with a demo card.
 
 **Build note:** This README documents the supplied source layout; it does not claim that every firmware variant builds without modification. Select and test one matching MCU firmware version and PC protocol version together.
 
-## User Database Format
+##  User Database Format
 
 The PC application reads users.txt. Each record is one line with fields separated by |:
 
@@ -477,3 +480,71 @@ Field meanings:
 
 These are demo credentials only. Change the sample values before sharing the repository publicly if they represent real people or real credentials. Do not store real banking PINs or sensitive account data in this file.
 
+##  Transaction Log
+
+The PC application appends transaction records to transactions.txt. The basic record format is:
+
+```text
+CARD_ID|TRANSACTION_TYPE|AMOUNT
+```
+
+Example:
+
+```text
+12535708|Deposit|100.00
+12535708|Withdraw|200.00
+```
+
+The mini-statement reads transaction records and displays recent activity for the currently authenticated card. The precise ordering and supported transaction types depend on the current pc_main.c implementation.
+
+##  Troubleshooting
+
+| Problem | Things to check |
+|---|---|
+| PC program says the serial device cannot be opened | Confirm the device path, adapter connection, permissions, and that another program is not using the port |
+| LCD shows “PC not responding” | Start pc_main first; check UART0 TX/RX crossover, common ground, baud rate, clock/divisor, and `$` message terminators |
+| RFID card is not detected | Confirm reader power, UART1 RX/TX mapping, reader baud rate, card-ID format, and interrupt configuration |
+| Card is detected but rejected | Check the exact card ID in users.txt, including leading zeros and whitespace |
+| PIN always fails | Verify the PIN field, keypad layout, request format, and that MCU and PC firmware versions agree |
+| Keypad keys are incorrect | Check row/column wiring and the KPMLUT lookup table in KPM.c |
+| LCD text is garbled or missing | Check LCD data/control wiring, contrast, initialization, and power |
+| Transactions are not saved | Run the program from the directory containing users.txt, check write permissions, and inspect transactions.txt |
+| Build has duplicate-symbol errors | Ensure only one application file (main.c, demo.c, or demo_fixed.c) defines the selected main logic |
+
+##  Limitations and Security Note
+
+This project is intended for academic demonstration and learning.
+
+The database is stored in plain-text files, and demo PINs are not securely protected.
+
+UART messages are not encrypted or authenticated.
+
+The program is not connected to a real banking network and must not be used for real financial transactions.
+
+Before publishing on GitHub, remove real personal information, credentials, local build outputs if not needed, and any private configuration.
+
+Hardware pin assignments and clock-dependent baud-rate divisors must be verified against the exact board and wiring.
+
+## Learning Outcomes
+
+This project demonstrates practical use of:
+
+- ARM7/LPC2148 microcontroller programming in C.
+- GPIO and peripheral pin multiplexing.
+- UART serial communication and message framing.
+- UART receive interrupts for RFID input.
+- LCD and matrix-keypad interfacing.
+- Embedded state-machine design.
+- Linux serial-port programming in C.
+- File-based record persistence and transaction logging.
+- Debugging communication between embedded firmware and a PC application.
+
+## Author
+
+**UPPARPELLI PREETI**
+
+Embedded Systems Project | ARM7 | LPC2148 | Linux
+
+Developed as part of an academic project to gain practical experience in microcontroller programming, UART communication, and Linux-based applications.
+
+**Thank you for checking out my project!**
