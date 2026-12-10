@@ -539,12 +539,3 @@ This project demonstrates practical use of:
 - File-based record persistence and transaction logging.
 - Debugging communication between embedded firmware and a PC application.
 
-## Author
-
-**UPPARPELLI PREETI**
-
-Embedded Systems Project | ARM7 | LPC2148 | Linux
-
-Developed as part of an academic project to gain practical experience in microcontroller programming, UART communication, and Linux-based applications.
-
-**Thank you for checking out my project!**
