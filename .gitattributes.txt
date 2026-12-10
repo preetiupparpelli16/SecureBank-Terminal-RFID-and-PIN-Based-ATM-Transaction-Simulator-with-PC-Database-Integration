@@ -1,0 +1,6 @@
+*.html linguist-detectable=false
+*.htm linguist-detectable=false
+*.s linguist-detectable=false
+*.S linguist-detectable=false
+Makefile linguist-detectable=false
+makefile linguist-detectable=false
